@@ -63,3 +63,33 @@ For example, the application can recommend companies for **Teja** by traversing:
 
 ```text
 User → HAS_SKILL → Skill ← REQUIRES ← Company
+
+---
+
+## 🗃️ Data Model
+
+SkillConnect uses a graph data model with three main node types:
+
+- **User**
+- **Skill**
+- **Company**
+
+The relationships between these nodes are:
+
+```text
+User ──HAS_SKILL──> Skill
+Company ──REQUIRES──> Skill
+User ──KNOWS──> User
+
+### Data Model Diagram
+
+```mermaid
+graph LR
+    U[User]
+    S[Skill]
+    C[Company]
+
+    U -->|HAS_SKILL| S
+    C -->|REQUIRES| S
+    U -->|KNOWS| U
+```
