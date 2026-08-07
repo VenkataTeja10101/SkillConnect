@@ -64,7 +64,9 @@ The relationships between these nodes are:
 User ──HAS_SKILL──> Skill
 Company ──REQUIRES──> Skill
 User ──KNOWS──> User
-Data Model Diagram
+### Data Model Diagram
+
+```mermaid
 graph LR
     U[User]
     S[Skill]
@@ -73,5 +75,6 @@ graph LR
     U -->|HAS_SKILL| S
     C -->|REQUIRES| S
     U -->|KNOWS| U
+```
 
 This graph structure allows SkillConnect to perform skill-based company recommendations and friends-of-friends discovery.
